@@ -7,7 +7,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.1.4</version>
     </parent>
 
     <groupId>com.otilm</groupId>
@@ -54,31 +54,22 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <!-- See "JDK 21 is required" in README.md. -->
         <java.version>21</java.version>
-        <maven.jacoco.plugin.version>0.8.15</maven.jacoco.plugin.version>
+        <maven.jacoco.plugin.version>0.8.16</maven.jacoco.plugin.version>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.organization>ilm</sonar.organization>
         <sonar.projectKey>ilm_dependencies</sonar.projectKey>
         <!-- Jackson 2 (jackson-bom.version is Jackson 3). >= 2.22.1 for GHSA-r7wm-3cxj-wff9; drop once Boot manages >= 2.22.1. -->
         <jackson-2-bom.version>2.22.3</jackson-2-bom.version>
-        <!-- Jackson 3. Boot 4.1.1 manages 3.1.5. jackson-core CVE-2026-89425 / -89407 and jackson-databind CVE-2026-68497 /
-             -91776 / -91777 / -83557 / -19032 are fixed in 3.1.7. Drop once Boot manages >= 3.1.7. -->
-        <jackson-bom.version>3.1.7</jackson-bom.version>
         <!-- Not managed by the Boot 4 BOM. -->
         <spring-retry.version>2.0.13</spring-retry.version>
-        <!-- Boot 4.1.1 manages 11.0.24. CVE-2026-65182 / -65905 / -68525 are fixed in 11.0.25, CVE-2026-76183 in
-             11.0.26. Drop once Boot manages >= 11.0.26. The tomcat-embed-core entry below keeps Renovate tracking it. -->
-        <tomcat.version>11.0.26</tomcat.version>
-        <!-- Boot 4.1.1 manages 7.4.5. HHH-20744 (FOR UPDATE silently dropped on entities with an inverse OneToOne) is
-             fixed in 7.4.8. Drop once Boot manages >= 7.4.8. -->
-        <hibernate.version>7.4.12.Final</hibernate.version>
-        <wiremock.version>3.13.2</wiremock.version>
+        <wiremock.version>3.13.3</wiremock.version>
         <!-- Boot's property is log4j2.version; drop this override once Boot manages >= 2.26.1. -->
         <log4j2.version>2.26.1</log4j2.version>
         <kxml2.version>2.3.0</kxml2.version>
         <jaxws-rt.version>4.0.5</jaxws-rt.version>
         <commons.net.version>3.13.0</commons.net.version>
         <commons.configuration>2.15.1</commons.configuration>
-        <swagger.annotation.version>2.2.55</swagger.annotation.version>
+        <swagger.annotation.version>2.2.56</swagger.annotation.version>
         <!-- 1.85 fixes CVE-2026-8763 and CVE-2026-13506. Hold here: 1.86 removes
              org.bouncycastle.pqc.crypto.crystals.dilithium, which interfaces still imports. -->
         <bouncycastle.version>1.85</bouncycastle.version>
@@ -114,32 +105,6 @@
                 <version>${jackson-2-bom.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
-            </dependency>
-
-            <!-- Imported explicitly so Renovate tracks jackson-bom.version. -->
-            <dependency>
-                <groupId>tools.jackson</groupId>
-                <artifactId>jackson-bom</artifactId>
-                <version>${jackson-bom.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-
-            <!-- Explicit entry so Renovate tracks tomcat.version; Tomcat publishes no BOM. It
-                 shadows Spring Boot's identical entry, and the property still drives the other
-                 Tomcat artifacts Spring Boot manages. -->
-            <dependency>
-                <groupId>org.apache.tomcat.embed</groupId>
-                <artifactId>tomcat-embed-core</artifactId>
-                <version>${tomcat.version}</version>
-            </dependency>
-
-            <!-- Explicit entry so Renovate tracks hibernate.version. It shadows Spring Boot's identical entry, and the
-                 property still drives the other Hibernate artifacts Spring Boot manages. -->
-            <dependency>
-                <groupId>org.hibernate.orm</groupId>
-                <artifactId>hibernate-core</artifactId>
-                <version>${hibernate.version}</version>
             </dependency>
 
             <!-- Explicit import so Renovate tracks log4j2.version; overrides
